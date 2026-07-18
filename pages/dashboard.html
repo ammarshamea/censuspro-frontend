@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <script src="../assets/js/preferences.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CensusPro - Government Census System">
+    <meta name="theme-color" content="#0d7a4e">
+    <link rel="icon" href="../images/favicon.ico">
+    <title>CensusPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link id="bootstrap-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/tokens.css" rel="stylesheet">
+    <link href="../assets/css/theme.css" rel="stylesheet">
+    <link href="../assets/css/tables.css" rel="stylesheet">
+    <link href="../assets/css/dashboard.css" rel="stylesheet">
+    <link href="../assets/css/animations.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+</head>
+<body class="app-body" data-page="dashboard" data-page-title-key="pages.dashboard">
+    <div id="sidebar-container"></div>
+    <script src="../assets/js/layout-cache.js"></script>
+
+    <div class="main-wrapper">
+        <div id="navbar-container"></div>
+
+        <main class="content" id="pageContent">
+
+            <div class="dashboard-greeting mb-3" id="greetingBanner">
+                <div class="greeting-text">
+                    <h2 class="greeting-title" id="greetingMsg" data-i18n="dashboard.greeting"></h2>
+                    <p class="greeting-sub" id="greetingSub" data-i18n="dashboard.subtitle"></p>
+                    <span class="badge badge-navy mt-1" id="dashboardRoleBadge"></span>
+                </div>
+                <div class="greeting-datetime d-none d-md-block">
+                    <strong id="greetingTime"></strong>
+                    <span id="greetingDate"></span>
+                </div>
+            </div>
+
+            <div class="page-header">
+                <div class="page-header-info">
+                    <div class="page-header-icon">
+                        <i class="bi bi-speedometer2"></i>
+                    </div>
+                    <div>
+                        <h2 id="dashboardTitle" data-i18n="pages.dashboard"></h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item active" data-i18n="common.home"></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+                <div class="page-actions d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm" id="compareBtn" data-dashboard-feature="compare">
+                        <i class="bi bi-arrows-angle-contract"></i> <span data-i18n="dashboard.compareProvinces"></span>
+                    </button>
+                    <button class="btn btn-navy btn-sm" id="refreshBtn">
+                        <i class="bi bi-arrow-clockwise"></i> <span data-i18n="common.refresh"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3" id="kpiRow"></div>
+
+            <div id="chartsSection">
+                <div class="row g-3 mb-3" data-dashboard-chart-row="main">
+                    <div class="col-lg-6" data-dashboard-chart="pyramid">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-bar-chart-steps"></i> <span data-i18n="dashboard.chartPyramid"></span></h6>
+                            <div class="chart-holder" style="height:320px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="pyramid"></div>
+                                <canvas id="pyramidChart" class="d-none"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-dashboard-chart="geo_distribution">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-geo"></i> <span data-i18n="dashboard.chartGeo"></span></h6>
+                            <div class="chart-holder" style="height:320px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="geo"></div>
+                                <canvas id="geoChart" class="d-none"></canvas>
+                            </div>
+                            <div class="text-muted small mt-1" style="font-size:0.73rem;" data-i18n="dashboard.chartGeoHint"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3" data-dashboard-chart-row="demographics">
+                    <div class="col-md-6 col-lg-3" data-dashboard-chart="gender">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-gender-ambiguous"></i> <span data-i18n="dashboard.chartGender"></span></h6>
+                            <div class="chart-holder" style="height:240px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="gender" style="height:220px;"></div>
+                                <canvas id="genderChart" class="d-none"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3" data-dashboard-chart="education">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-mortarboard"></i> <span data-i18n="dashboard.chartEducation"></span></h6>
+                            <div class="chart-holder" style="height:240px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="education" style="height:220px;"></div>
+                                <canvas id="educationChart" class="d-none"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-dashboard-chart="trends">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-activity"></i> <span data-i18n="dashboard.chartTrends"></span></h6>
+                            <div class="chart-holder" style="height:240px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="trends" style="height:220px;"></div>
+                                <canvas id="trendsChart" class="d-none"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3" data-dashboard-chart-row="distribution">
+                    <div class="col-lg-6" data-dashboard-chart="age_distribution">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-graph-up"></i> <span data-i18n="dashboard.chartAge"></span></h6>
+                            <div class="chart-holder" style="height:260px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="age"></div>
+                                <canvas id="ageChart" class="d-none"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-dashboard-chart="heatmap">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-map"></i> <span data-i18n="dashboard.chartHeatmap"></span></h6>
+                            <div class="skeleton skeleton-chart" data-skeleton="heatmap" style="height:250px;"></div>
+                            <div class="heatmap-grid d-none" id="heatmapGrid"></div>
+                            <div class="heatmap-legend mt-2">
+                                <span data-i18n="dashboard.heatmapLess"></span>
+                                <span class="legend-scale"></span>
+                                <span data-i18n="dashboard.heatmapMore"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3" data-dashboard-chart-row="operations">
+                    <div class="col-md-6 col-lg-4" data-dashboard-chart="marital_status">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-heart"></i> <span data-i18n="dashboard.chartMarital"></span></h6>
+                            <div class="chart-holder" style="height:240px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="marital" style="height:220px;"></div>
+                                <canvas id="maritalChart" class="d-none"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-dashboard-chart="unemployment">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-briefcase"></i> <span data-i18n="dashboard.chartUnemployment"></span>
+                                <span class="badge badge-navy ms-1" id="unemploymentOverall"></span>
+                            </h6>
+                            <div class="chart-holder" style="height:240px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="unemployment" style="height:220px;"></div>
+                                <canvas id="unemploymentChart" class="d-none"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-dashboard-chart="my_tasks_status">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-list-task"></i> <span data-i18n="dashboard.chartMyTasks"></span></h6>
+                            <div class="chart-holder" style="height:240px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="my_tasks_status" style="height:220px;"></div>
+                                <canvas id="myTasksChart" class="d-none"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-dashboard-chart="approval_status">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-check2-square"></i> <span data-i18n="dashboard.chartApprovals"></span></h6>
+                            <div class="chart-holder" style="height:240px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="approval_status" style="height:220px;"></div>
+                                <canvas id="approvalStatusChart" class="d-none"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-dashboard-chart="completeness_distribution">
+                        <div class="chart-card">
+                            <h6><i class="bi bi-patch-check"></i> <span data-i18n="dashboard.chartCompleteness"></span></h6>
+                            <div class="chart-holder" style="height:240px;">
+                                <div class="skeleton skeleton-chart" data-skeleton="completeness_distribution" style="height:220px;"></div>
+                                <canvas id="completenessDistChart" class="d-none"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3" id="widgetsSection">
+                <div class="col-lg-4" data-dashboard-widget="latest_citizens">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-person-plus card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetLatestCitizens"></span>
+                        </div>
+                        <div class="card-body p-3" id="latestCitizensWidget"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-dashboard-widget="system_alerts">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-bell card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetAlerts"></span>
+                            <span class="badge badge-rejected ms-auto d-none" id="notifCountBadge"></span>
+                        </div>
+                        <div class="card-body p-3" id="systemAlertsWidget"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-dashboard-widget="tasks_summary">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-list-check card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetTasksSummary"></span>
+                            <span class="badge badge-rejected d-none ms-auto" id="alertsBadge"></span>
+                        </div>
+                        <div class="card-body py-2">
+                            <div class="row g-2" id="tasksSummaryWidget">
+                                <div class="col-3"><div class="task-pill"><div class="pill-value">0</div><div class="pill-label" data-i18n="dashboard.taskPending"></div></div></div>
+                                <div class="col-3"><div class="task-pill"><div class="pill-value">0</div><div class="pill-label" data-i18n="dashboard.taskInProgress"></div></div></div>
+                                <div class="col-3"><div class="task-pill"><div class="pill-value">0</div><div class="pill-label" data-i18n="dashboard.taskCompleted"></div></div></div>
+                                <div class="col-3"><div class="task-pill overdue"><div class="pill-value">0</div><div class="pill-label" data-i18n="dashboard.taskOverdue"></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-dashboard-widget="completeness">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-patch-check card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetCompleteness"></span>
+                            <span class="badge badge-navy ms-auto" id="completenessScore">?</span>
+                        </div>
+                        <div class="card-body" id="incompleteWidget"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-dashboard-widget="complaints_summary">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-chat-left-text card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetComplaints"></span>
+                        </div>
+                        <div class="card-body py-2" id="complaintsSummaryWidget"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-dashboard-widget="my_tasks">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-list-task card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetMyTasks"></span>
+                            <a href="tasks.html" class="small ms-auto text-decoration-none" data-i18n="common.viewAll"></a>
+                        </div>
+                        <div class="card-body p-3" id="myTasksWidget"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-dashboard-widget="my_recent_entries">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-pencil-square card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetRecentEntries"></span>
+                        </div>
+                        <div class="card-body p-3" id="myRecentEntriesWidget"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-dashboard-widget="upcoming_field_visits">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-pin-map card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetFieldVisits"></span>
+                        </div>
+                        <div class="card-body p-3" id="upcomingFieldVisitsWidget"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-dashboard-widget="pending_approvals">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-hourglass-split card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetPendingApprovals"></span>
+                            <a href="approvals.html" class="small ms-auto text-decoration-none" data-i18n="common.viewAll"></a>
+                        </div>
+                        <div class="card-body p-3" id="pendingApprovalsWidget"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-dashboard-widget="incomplete_records">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-exclamation-triangle card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetIncompleteRecords"></span>
+                        </div>
+                        <div class="card-body p-3" id="incompleteRecordsWidget"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4" data-dashboard-widget="field_visits_summary">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-geo-alt card-header-icon"></i>
+                            <span data-i18n="dashboard.widgetFieldVisitsSummary"></span>
+                        </div>
+                        <div class="card-body py-2" id="fieldVisitsSummaryWidget"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-muted small text-center mb-2" id="lastUpdated" style="font-size:0.73rem;"></div>
+        </main>
+    </div>
+
+    <div class="modal fade" id="drilldownModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="drilldownTitle" data-i18n="dashboard.drilldownTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n="common.close" data-i18n-attr="aria-label"></button>
+                </div>
+                <div class="modal-body" id="drilldownBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="common.close"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="compareModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-arrows-angle-contract me-2"></i><span data-i18n="dashboard.compareTitle"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n="common.close" data-i18n-attr="aria-label"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-2 align-items-end mb-3">
+                        <div class="col-md-5">
+                            <label class="form-label small fw-600" data-i18n="dashboard.compareProvinceA"></label>
+                            <select class="form-select" id="compareProvinceA"></select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small fw-600" data-i18n="dashboard.compareProvinceB"></label>
+                            <select class="form-select" id="compareProvinceB"></select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-navy w-100" id="runCompareBtn">
+                                <i class="bi bi-play-circle"></i> <span data-i18n="common.compare"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="compareResult"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="common.close"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/module-common.js"></script>
+    <script src="../assets/js/charts.js"></script>
+    <script src="../assets/js/global-search.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

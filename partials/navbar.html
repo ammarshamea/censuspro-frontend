@@ -1,0 +1,65 @@
+<header class="topbar">
+    <div class="topbar-start">
+        <img src="../images/logo-icon.png" alt="CensusPro" class="navbar-mobile-logo d-lg-none" width="28" height="28" style="object-fit:contain;">
+        <button class="nav-icon-btn sidebar-mobile-toggle d-lg-none" id="sidebarToggle" data-i18n="navbar.sidebarToggle" data-i18n-attr="aria-label">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+        <span class="page-title-display d-none d-md-block"></span>
+    </div>
+
+    <div class="topbar-end">
+        <div class="dropdown lang-dropdown" id="langDropdown">
+            <button type="button" class="lang-dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="navbar.language" data-i18n-attr="title">
+                <i class="bi bi-translate"></i>
+                <span data-lang-dropdown-label></span>
+                <i class="bi bi-chevron-down small lang-dropdown-chevron"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-start shadow border-0 lang-dropdown-menu">
+                <li>
+                    <button type="button" class="dropdown-item lang-dropdown-item" data-locale-option="ar">
+                        <i class="bi bi-check2 locale-check"></i>
+                        <span data-i18n="common.langAr"></span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="dropdown-item lang-dropdown-item" data-locale-option="en">
+                        <i class="bi bi-check2 locale-check"></i>
+                        <span data-i18n="common.langEn"></span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-live="polite" data-i18n="common.themeDark" data-i18n-attr="title">
+            <i class="bi bi-moon-fill"></i>
+        </button>
+
+        <button class="nav-icon-btn d-flex align-items-center gap-1" id="globalSearchBtn" data-permission="citizens.view" data-i18n="common.searchShortcut" data-i18n-attr="title">
+            <i class="bi bi-search"></i>
+        </button>
+
+        <div class="dropdown">
+            <button class="user-menu-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="navbar.userMenu" data-i18n-attr="aria-label">
+                <div class="user-avatar" data-user-avatar></div>
+                <div class="text-end d-none d-sm-block">
+                    <div class="user-name" data-user-name></div>
+                    <div class="user-role" data-user-role></div>
+                </div>
+                <i class="bi bi-chevron-down small text-muted ms-1"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-start shadow border-0" style="border-radius:12px;min-width:200px;">
+                <div class="px-3 py-2 border-bottom dropdown-user-header">
+                    <div class="fw-700 small" data-user-name></div>
+                    <div class="text-muted" style="font-size:0.72rem;" data-user-role></div>
+                </div>
+                <a class="dropdown-item py-2" href="profile.html">
+                    <i class="bi bi-person ms-2 text-muted"></i> <span data-i18n="navbar.profile"></span>
+                </a>
+                <div class="dropdown-divider my-1"></div>
+                <a class="dropdown-item py-2 text-danger" href="#" id="logoutBtn">
+                    <i class="bi bi-box-arrow-left ms-2"></i> <span data-i18n="navbar.logout"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

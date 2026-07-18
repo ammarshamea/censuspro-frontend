@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <script src="../assets/js/preferences.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CensusPro - Government Census System">
+    <meta property="og:image" content="../images/og-image.png">
+    <meta name="theme-color" content="#0d7a4e">
+    <link rel="icon" href="../images/favicon.ico">
+    <title>CensusPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link id="bootstrap-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/auth.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/tokens.css" rel="stylesheet">
+    <link href="../assets/css/theme.css" rel="stylesheet">
+    <style>
+        body { background: #f4f6f9; }
+        .public-hero {
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            min-height: 220px;
+            background:
+                linear-gradient(135deg, rgba(13, 122, 78, 0.88), rgba(3, 68, 40, 0.92)),
+                url('../images/public-hero.png') center / cover no-repeat;
+        }
+    </style>
+</head>
+<body class="app-body" data-page="public-statistics" data-page-title-key="pages.publicStatistics">
+
+    <div class="login-pref-bar">
+        <div class="dropdown lang-dropdown" id="langDropdown">
+            <button type="button" class="lang-dropdown-toggle lang-dropdown-toggle-auth" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="navbar.language" data-i18n-attr="title">
+                <i class="bi bi-translate"></i>
+                <span data-lang-dropdown-label></span>
+                <i class="bi bi-chevron-down small lang-dropdown-chevron"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-start shadow border-0 lang-dropdown-menu">
+                <li>
+                    <button type="button" class="dropdown-item lang-dropdown-item" data-locale-option="ar">
+                        <i class="bi bi-check2 locale-check"></i>
+                        <span data-i18n="common.langAr"></span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="dropdown-item lang-dropdown-item" data-locale-option="en">
+                        <i class="bi bi-check2 locale-check"></i>
+                        <span data-i18n="common.langEn"></span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" data-i18n="common.themeDark" data-i18n-attr="title">
+            <i class="bi bi-moon-fill"></i>
+        </button>
+    </div>
+
+    <div class="container py-4">
+        <div class="public-hero mb-4 text-center">
+            <h1><i class="bi bi-bar-chart-line"></i> <span data-i18n="publicStats.hero"></span></h1>
+            <p class="mb-0 opacity-75" data-i18n="publicStats.heroSub"></p>
+        </div>
+        <div class="row g-3" id="statsRow"></div>
+        <div class="card mt-3">
+            <div class="card-header" data-i18n="publicStats.byProvince"></div>
+            <div class="card-body">
+                <table class="table" id="provinceTable">
+                    <thead>
+                        <tr>
+                            <th data-i18n="publicStats.province"></th>
+                            <th data-i18n="publicStats.population"></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script>
+        I18n.init();
+        const fmt = (n) => I18n.formatNumber(n);
+        let statsCache = null;
+
+        function renderPublicStats(d) {
+            statsCache = d;
+            const totals = d.totals || {};
+            const labels = [
+                [t('publicStats.citizens'), totals.citizens],
+                [t('publicStats.families'), totals.families],
+                [t('publicStats.males'), totals.males],
+                [t('publicStats.females'), totals.females],
+            ];
+            document.getElementById('statsRow').innerHTML = labels
+                .map(([l, v]) => `<div class="col-md-3"><div class="card text-center p-3"><h3 class="text-navy">${fmt(v || 0)}</h3><small>${l}</small></div></div>`).join('');
+            document.querySelector('#provinceTable tbody').innerHTML = (d.by_province || []).map((p) =>
+                `<tr><td>${p.province || t('common.none')}</td><td>${fmt(p.population)}</td></tr>`).join('');
+        }
+
+        async function loadPublicStats() {
+            const r = await fetch(API_BASE_URL + '/public/statistics');
+            if (!r.ok) throw new Error(t('publicStats.loadError'));
+            return renderPublicStats(await r.json());
+        }
+
+        window.__onLocaleChange = async () => {
+            if (statsCache) {
+                I18n.applyTranslations();
+                renderPublicStats(statsCache);
+                return;
+            }
+            try {
+                await loadPublicStats();
+            } catch (_) { /* keep current view */ }
+        };
+
+        loadPublicStats().catch(() => {
+            document.getElementById('statsRow').innerHTML = `<div class="alert alert-warning">${t('publicStats.loadError')}</div>`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <script src="../assets/js/preferences.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CensusPro - Government Census System">
+    <meta name="theme-color" content="#0d7a4e">
+    <link rel="icon" href="../images/favicon.ico">
+    <title>CensusPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link id="bootstrap-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/tokens.css" rel="stylesheet">
+    <link href="../assets/css/theme.css" rel="stylesheet">
+    <link href="../assets/css/tables.css" rel="stylesheet">
+    <link href="../assets/css/forms.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+    <link href="../assets/css/animations.css" rel="stylesheet">
+</head>
+<body class="app-body" data-page="citizens" data-page-title-key="pages.citizens">
+    <div id="sidebar-container"></div>
+    <script src="../assets/js/layout-cache.js"></script>
+    <div class="main-wrapper">
+        <div id="navbar-container"></div>
+        <main class="content" id="pageContent">
+            <div class="page-header">
+                <div class="page-header-info">
+                    <div class="page-header-icon"><i class="bi bi-people"></i></div>
+                    <div>
+                        <h2 data-i18n="citizens.title"></h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="dashboard.html" data-i18n="common.home"></a></li>
+                                <li class="breadcrumb-item active" data-i18n="citizens.breadcrumb"></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn btn-outline-secondary" id="exportCitizensBtn" data-permission="citizens.export">
+                        <i class="bi bi-download"></i> <span data-i18n="citizens.exportBtn"></span>
+                    </button>
+                    <button class="btn btn-outline-secondary" id="importCitizensBtn" data-permission="citizens.create">
+                        <i class="bi bi-upload"></i> <span data-i18n="citizens.importBtn"></span>
+                    </button>
+                    <button class="btn btn-outline-warning" id="trashCitizensBtn" data-permission="citizens.restore">
+                        <i class="bi bi-trash"></i> <span data-i18n="citizens.trashBtn"></span>
+                    </button>
+                    <button class="btn btn-navy" id="addCitizenBtn" data-permission="citizens.create">
+                        <i class="bi bi-person-plus"></i> <span data-i18n="citizens.addBtn"></span>
+                    </button>
+                </div>
+            </div>
+            <input type="file" id="importFileInput" accept=".xlsx,.xls,.csv" hidden>
+            <div class="card table-card">
+                <div class="table-toolbar" data-table-toolbar="citizensTable">
+                    <div class="table-toolbar-filters">
+                        <select class="filter-control" id="filterProvince"></select>
+                        <select class="filter-control" id="filterGender">
+                            <option value="" data-i18n="form.allGenders"></option>
+                            <option value="male" data-i18n="opt.gender.male"></option>
+                            <option value="female" data-i18n="opt.gender.female"></option>
+                        </select>
+                        <select class="filter-control" id="filterStatus">
+                            <option value="" data-i18n="form.allStatuses"></option>
+                            <option value="active" data-i18n="opt.status.active"></option>
+                            <option value="deceased" data-i18n="opt.status.deceased"></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body table-card-body">
+                    <table class="table text-center" id="citizensTable" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th class="text-center" data-i18n="table.photo"></th>
+                                <th class="text-center" data-i18n="form.fullName"></th>
+                                <th class="text-center" data-i18n="form.age"></th>
+                                <th class="text-center" data-i18n="form.province"></th>
+                                <th class="text-center" data-i18n="form.nationalId"></th>
+                                <th class="text-center" data-i18n="form.gender"></th>
+                                <th class="text-center" data-i18n="form.status"></th>
+                                <th class="text-center" data-i18n="table.completeness"></th>
+                                <th class="text-center" data-i18n="table.actions"></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="modal fade" id="citizenModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form id="citizenForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="citizenModalTitle" data-i18n="citizens.addModal"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n="common.close" data-i18n-attr="aria-label"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="citizenId">
+                        <p class="text-muted small mb-2" data-i18n="citizens.sectionIdentity"></p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" data-i18n="form.nationalId"></label>
+                                <input class="form-control" name="national_id">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><span data-i18n="form.fullName"></span> <span class="required">*</span></label>
+                                <input class="form-control" name="full_name" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label"><span data-i18n="form.fatherName"></span> <span class="required">*</span></label>
+                                <input class="form-control" name="father_name" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label"><span data-i18n="form.motherName"></span> <span class="required">*</span></label>
+                                <input class="form-control" name="mother_name" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label"><span data-i18n="form.gender"></span> <span class="required">*</span></label>
+                                <select class="form-select" name="gender" required>
+                                    <option value="male" data-i18n="opt.gender.male"></option>
+                                    <option value="female" data-i18n="opt.gender.female"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label"><span data-i18n="form.birthDate"></span> <span class="required">*</span></label>
+                                <input type="date" class="form-control" name="birth_date" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label"><span data-i18n="form.nationality"></span> <span class="required">*</span></label>
+                                <input class="form-control" name="nationality" value="سوري" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" data-i18n="form.birthPlaceScope"></label>
+                                <select class="form-select" name="birth_place_scope" id="birth_place_scope">
+                                    <option value="" data-i18n="common.none"></option>
+                                    <option value="inside_syria" data-i18n="opt.birthPlace.insideSyria"></option>
+                                    <option value="outside_syria" data-i18n="opt.birthPlace.outsideSyria"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 d-none" id="birthPlaceProvinceGroup">
+                                <label class="form-label" data-i18n="form.birthPlaceProvince"></label>
+                                <select class="form-select" name="birth_place_province_id" id="birth_place_province_id"></select>
+                            </div>
+                            <div class="col-md-4 d-none" id="birthPlaceCountryGroup">
+                                <label class="form-label" data-i18n="form.birthPlaceCountry"></label>
+                                <input class="form-control" name="birth_place_country" id="birth_place_country">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><span data-i18n="form.maritalStatus"></span> <span class="required">*</span></label>
+                                <select class="form-select" name="marital_status" required>
+                                    <option value="single" data-i18n="opt.marital.single"></option>
+                                    <option value="married" data-i18n="opt.marital.married"></option>
+                                    <option value="divorced" data-i18n="opt.marital.divorced"></option>
+                                    <option value="widowed" data-i18n="opt.marital.widowed"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><span data-i18n="form.residenceStatus"></span> <span class="required">*</span></label>
+                                <select class="form-select" name="residence_status" required>
+                                    <option value="resident" data-i18n="opt.residence.resident"></option>
+                                    <option value="temporarily_absent" data-i18n="opt.residence.temporarilyAbsent"></option>
+                                    <option value="migrant" data-i18n="opt.residence.migrant"></option>
+                                    <option value="unknown" data-i18n="opt.residence.unknown"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <hr class="my-3">
+                        <p class="text-muted small mb-2" data-i18n="citizens.sectionFamily"></p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" data-i18n="form.assignFamily"></label>
+                                <div class="searchable-select" id="familySearchSelect" data-field="family_id"></div>
+                            </div>
+                            <div class="col-md-6" id="familyRoleGroup">
+                                <label class="form-label"><span data-i18n="form.familyRelationshipToHead"></span> <span class="text-muted small" id="familyRoleHint" data-i18n="form.familyRelationshipHint"></span></label>
+                                <select class="form-select" name="family_relationship" id="family_relationship" disabled>
+                                    <option value="" data-i18n="form.selectFamilyRelationship"></option>
+                                    <option value="head" data-i18n="opt.familyRole.head"></option>
+                                    <option value="spouse" data-i18n="opt.familyRole.spouse"></option>
+                                    <option value="son" data-i18n="opt.familyRole.son"></option>
+                                    <option value="daughter" data-i18n="opt.familyRole.daughter"></option>
+                                    <option value="parent" data-i18n="opt.familyRole.parent"></option>
+                                    <option value="sibling" data-i18n="opt.familyRole.sibling"></option>
+                                    <option value="grandson" data-i18n="opt.familyRole.grandson"></option>
+                                    <option value="granddaughter" data-i18n="opt.familyRole.granddaughter"></option>
+                                    <option value="other_relative" data-i18n="opt.familyRole.otherRelative"></option>
+                                    <option value="non_relative" data-i18n="opt.familyRole.nonRelative"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <hr class="my-3">
+                        <p class="text-muted small mb-2" data-i18n="citizens.sectionWork"></p>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label" data-i18n="form.educationLevel"></label>
+                                <select class="form-select" name="education">
+                                    <option value="" data-i18n="common.none"></option>
+                                    <option value="illiterate" data-i18n="opt.education.illiterate"></option>
+                                    <option value="literate" data-i18n="opt.education.literate"></option>
+                                    <option value="primary" data-i18n="opt.education.primary"></option>
+                                    <option value="preparatory" data-i18n="opt.education.preparatory"></option>
+                                    <option value="secondary" data-i18n="opt.education.secondary"></option>
+                                    <option value="institute" data-i18n="opt.education.institute"></option>
+                                    <option value="university" data-i18n="opt.education.university"></option>
+                                    <option value="postgraduate" data-i18n="opt.education.postgraduate"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" data-i18n="form.employmentStatus"></label>
+                                <select class="form-select" name="employment_status">
+                                    <option value="" data-i18n="common.none"></option>
+                                    <option value="employed" data-i18n="opt.employment.employed"></option>
+                                    <option value="unemployed" data-i18n="opt.employment.unemployed"></option>
+                                    <option value="student" data-i18n="opt.employment.student"></option>
+                                    <option value="retired" data-i18n="opt.employment.retired"></option>
+                                    <option value="out_of_workforce" data-i18n="opt.employment.outOfWorkforce"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" data-i18n="form.job"></label>
+                                <input class="form-control" name="job">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" data-i18n="form.workSector"></label>
+                                <input class="form-control" name="work_sector">
+                            </div>
+                        </div>
+                        <hr class="my-3">
+                        <p class="text-muted small mb-2" data-i18n="citizens.sectionHealth"></p>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label" data-i18n="form.hasDisability"></label>
+                                <select class="form-select" name="has_disability" id="has_disability">
+                                    <option value="" data-i18n="common.none"></option>
+                                    <option value="1" data-i18n="common.yes"></option>
+                                    <option value="0" data-i18n="common.no"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 d-none" id="disabilityTypeGroup">
+                                <label class="form-label" data-i18n="form.disabilityType"></label>
+                                <input class="form-control" name="disability_type">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" data-i18n="form.hasChronicIllness"></label>
+                                <select class="form-select" name="has_chronic_illness" id="has_chronic_illness">
+                                    <option value="" data-i18n="common.none"></option>
+                                    <option value="1" data-i18n="common.yes"></option>
+                                    <option value="0" data-i18n="common.no"></option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 d-none" id="chronicIllnessTypeGroup">
+                                <label class="form-label" data-i18n="form.chronicIllnessType"></label>
+                                <input class="form-control" name="chronic_illness_type">
+                            </div>
+                        </div>
+                        <hr class="my-3">
+                        <p class="text-muted small mb-2" data-i18n="citizens.sectionContact"></p>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" data-i18n="form.phone"></label>
+                                <input class="form-control" name="phone">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" data-i18n="form.email"></label>
+                                <input class="form-control" name="email" type="email">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" data-i18n="form.notes"></label>
+                                <textarea class="form-control" name="notes" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="common.cancel"></button>
+                        <button class="btn btn-navy" data-i18n="common.save"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="trashModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-i18n="citizens.trashTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body table-card-body">
+                    <table class="table text-center" id="trashTable" style="width:100%">
+                        <thead><tr>
+                            <th data-i18n="form.nationalId"></th><th data-i18n="form.fullName"></th>
+                            <th data-i18n="table.actions"></th>
+                        </tr></thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/module-common.js"></script>
+    <script src="../assets/js/global-search.js"></script>
+    <script src="../assets/js/citizens.js"></script>
+</body>
+</html>

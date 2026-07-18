@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <script src="../assets/js/preferences.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CensusPro - Government Census System">
+    <meta name="theme-color" content="#0d7a4e">
+    <link rel="icon" href="../images/favicon.ico">
+    <title>CensusPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link id="bootstrap-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/tokens.css" rel="stylesheet">
+    <link href="../assets/css/theme.css" rel="stylesheet">
+    <link href="../assets/css/tables.css" rel="stylesheet">
+    <link href="../assets/css/forms.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+    <link href="../assets/css/animations.css" rel="stylesheet">
+</head>
+<body class="app-body" data-page="housing-units" data-page-title-key="pages.housingUnits">
+    <div id="sidebar-container"></div>
+    <script src="../assets/js/layout-cache.js"></script>
+    <div class="main-wrapper">
+        <div id="navbar-container"></div>
+        <main class="content" id="pageContent">
+            <div class="page-header">
+                <div class="page-header-info">
+                    <div class="page-header-icon"><i class="bi bi-buildings"></i></div>
+                    <div>
+                        <h2 data-i18n="housingUnits.title"></h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="dashboard.html" data-i18n="common.home"></a></li>
+                                <li class="breadcrumb-item active" data-i18n="housingUnits.breadcrumb"></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+                <button class="btn btn-navy" id="addHousingBtn" data-permission="housing.create">
+                    <i class="bi bi-plus-lg"></i> <span data-i18n="housingUnits.addBtn"></span>
+                </button>
+            </div>
+            <div class="card mb-3">
+                <div class="card-header"><i class="bi bi-geo-alt"></i> <span data-i18n="housingUnits.mapTitle">خريطة المساكن</span></div>
+                <div class="card-body p-0">
+                    <div id="housingMap" class="geo-map-container" style="height:320px"></div>
+                </div>
+            </div>
+            <div class="card table-card">
+                <div class="table-toolbar" data-table-toolbar="housingTable">
+                    <div class="table-toolbar-filters">
+                        <select class="filter-control" id="filterProvince"></select>
+                        <select class="filter-control" id="filterStatus"></select>
+                    </div>
+                </div>
+                <div class="card-body table-card-body">
+                    <table class="table text-center" id="housingTable" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th class="text-center" data-i18n="housingUnits.code"></th>
+                                <th class="text-center" data-i18n="form.settlement"></th>
+                                <th class="text-center" data-i18n="form.region"></th>
+                                <th class="text-center" data-i18n="form.housingUnitType"></th>
+                                <th class="text-center" data-i18n="housingUnits.familiesCount"></th>
+                                <th class="text-center" data-i18n="table.actions"></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="modal fade" id="housingModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form id="housingForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="housingModalTitle"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="housingId">
+                        <p class="text-muted small mb-2" data-i18n="housingUnits.sectionLocation"></p>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label"><span data-i18n="form.province"></span> <span class="required">*</span></label><select class="form-select" name="province_id" id="hu_province_id" required></select></div>
+                            <div class="col-md-6"><label class="form-label"><span data-i18n="form.region"></span> <span class="required">*</span></label><select class="form-select" name="region_id" id="hu_region_id" required></select></div>
+                            <div class="col-md-6"><label class="form-label"><span data-i18n="form.district"></span> <span class="required">*</span></label><select class="form-select" name="district_id" id="hu_district_id" required></select></div>
+                            <div class="col-md-6"><label class="form-label"><span data-i18n="form.settlement"></span> <span class="required">*</span></label><input class="form-control" name="settlement" required></div>
+                            <div class="col-md-6"><label class="form-label" data-i18n="form.neighborhood"></label><select class="form-select" name="neighborhood_id" id="hu_neighborhood_id"></select></div>
+                            <div class="col-md-6"><label class="form-label" data-i18n="form.street"></label><select class="form-select" name="street_id" id="hu_street_id"></select></div>
+                        </div>
+                        <hr class="my-3">
+                        <p class="text-muted small mb-2" data-i18n="housingUnits.sectionBuilding"></p>
+                        <div class="row g-3">
+                            <div class="col-md-3"><label class="form-label" data-i18n="form.buildingNo"></label><input class="form-control" name="building_no"></div>
+                            <div class="col-md-3"><label class="form-label" data-i18n="form.entranceNo"></label><input class="form-control" name="entrance_no"></div>
+                            <div class="col-md-3"><label class="form-label" data-i18n="form.floor"></label><input class="form-control" name="floor"></div>
+                            <div class="col-md-3"><label class="form-label" data-i18n="form.unitNumber"></label><input class="form-control" name="unit_number"></div>
+                        </div>
+                        <hr class="my-3">
+                        <p class="text-muted small mb-2" data-i18n="housingUnits.sectionAttributes"></p>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label"><span data-i18n="form.housingUnitType"></span> <span class="required">*</span></label><select class="form-select" name="housing_type" id="hu_housing_type" required></select></div>
+                            <div class="col-md-6"><label class="form-label" data-i18n="form.occupancyStatus"></label><select class="form-select" name="occupancy_status" id="hu_occupancy_status"></select></div>
+                            <div class="col-md-6"><label class="form-label" data-i18n="form.roomsCount"></label><input class="form-control" name="rooms_count" type="number" min="0" max="99"></div>
+                            <div class="col-md-6"><label class="form-label" data-i18n="form.structuralStatus"></label><select class="form-select" name="structural_status" id="hu_structural_status"></select></div>
+                            <div class="col-md-6"><label class="form-label" data-i18n="housingUnits.code"></label><input class="form-control" name="code" placeholder="HU-000001" readonly id="housingCodeDisplay"></div>
+                            <div class="col-md-6"><label class="form-label" data-i18n="form.dwellingRecordStatus"></label><select class="form-select" name="status" id="housing_status"></select></div>
+                        </div>
+                        <hr class="my-3">
+                        <p class="text-muted small mb-2" data-i18n="housingUnits.sectionGps"></p>
+                        <div class="row g-3 mb-2">
+                            <div class="col-md-5"><label class="form-label" data-i18n="form.gpsLat"></label><input class="form-control" name="gps_lat" id="gps_lat" type="number" step="any"></div>
+                            <div class="col-md-5"><label class="form-label" data-i18n="form.gpsLng"></label><input class="form-control" name="gps_lng" id="gps_lng" type="number" step="any"></div>
+                            <div class="col-md-2 d-flex align-items-end"><button type="button" class="btn btn-outline-secondary w-100" id="useCurrentLocationBtn"><i class="bi bi-geo-alt"></i></button></div>
+                        </div>
+                        <div id="housingPickerMap" class="geo-map-container mb-2" style="height:180px"></div>
+                        <div class="col-12"><label class="form-label" data-i18n="form.notes"></label><textarea class="form-control" name="notes" rows="2"></textarea></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="common.cancel"></button>
+                        <button class="btn btn-navy" data-i18n="common.save"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/module-common.js"></script>
+    <script src="../assets/js/global-search.js"></script>
+    <script src="../assets/js/housing-units.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+/* ============================================================
+   CensusPro — لوحة التحكم — Glassmorphism KPI + Charts Polish
+   ============================================================ */
+
+/* ===================== Greeting Banner ===================== */
+
+.dashboard-greeting {
+    background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 50%, var(--navy-dark) 100%);
+    border-radius: var(--border-radius);
+    padding: 1.25rem 1.5rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-greeting::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 160px;
+    height: 160px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+}
+
+.dashboard-greeting::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    right: 120px;
+    width: 200px;
+    height: 200px;
+    background: rgba(20, 169, 106, 0.12);
+    border-radius: 50%;
+}
+
+.dashboard-greeting .greeting-text {
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-greeting .greeting-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0 0 0.2rem;
+}
+
+.dashboard-greeting .greeting-sub {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+.dashboard-greeting .greeting-datetime {
+    position: relative;
+    z-index: 1;
+    text-align: left;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 400;
+}
+
+.dashboard-greeting .greeting-datetime strong {
+    display: block;
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* ===================== KPI Cards — Glassmorphism ===================== */
+
+.kpi-card {
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    transition: all 0.25s ease;
+}
+
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 0 var(--border-radius) 0 100%;
+    opacity: 0.06;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+}
+
+/* Glassmorphism subtle overlay */
+.kpi-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.4) 100%);
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.kpi-card:hover::after {
+    opacity: 0.3;
+}
+
+/* KPI Icon */
+.kpi-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(13, 122, 78, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.kpi-icon.green  { background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); box-shadow: 0 4px 14px rgba(22,163,74,0.35); }
+.kpi-icon.teal   { background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%); box-shadow: 0 4px 14px rgba(13,148,136,0.35); }
+.kpi-icon.orange { background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%); box-shadow: 0 4px 14px rgba(217,119,6,0.35); }
+.kpi-icon.pink   { background: linear-gradient(135deg, #db2777 0%, #ec4899 100%); box-shadow: 0 4px 14px rgba(219,39,119,0.35); }
+.kpi-icon.purple { background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%); box-shadow: 0 4px 14px rgba(124,58,237,0.35); }
+.kpi-icon.red    { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); box-shadow: 0 4px 14px rgba(220,38,38,0.35); }
+.kpi-icon.indigo { background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%); box-shadow: 0 4px 14px rgba(67,56,202,0.35); }
+
+/* KPI Data */
+.kpi-data {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.kpi-value {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-label {
+    font-size: 0.77rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.kpi-sub {
+    font-size: 0.7rem;
+    color: var(--accent);
+    margin-top: 0.15rem;
+    font-weight: 600;
+}
+
+/* KPI trend badge */
+.kpi-trend {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.15em 0.55em;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+}
+
+.kpi-trend.up { background: var(--success-bg); color: var(--success); }
+.kpi-trend.down { background: var(--danger-bg); color: var(--danger); }
+
+/* ===================== Chart Cards ===================== */
+
+.chart-card {
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+    border: 1px solid var(--border-light);
+    transition: box-shadow 0.2s ease;
+}
+
+.chart-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.chart-card h6 {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 0.65rem;
+}
+
+.chart-card h6 i {
+    color: var(--accent);
+    font-size: 1rem;
+}
+
+.chart-holder {
+    position: relative;
+}
+
+.chart-holder .skeleton-chart {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+}
+
+/* ===================== Dashboard Widgets ===================== */
+
+/* Latest citizens widget */
+.citizen-list-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.15s;
+}
+
+.citizen-list-item:last-child {
+    border-bottom: none;
+}
+
+.citizen-list-item:hover {
+    background: var(--bg-hover);
+    border-radius: 8px;
+    padding-right: 0.5rem;
+}
+
+.citizen-list-item .citizen-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.citizen-list-item .citizen-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.citizen-list-item .citizen-meta {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* System alerts widget */
+.alert-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.alert-list-item:last-child {
+    border-bottom: none;
+}
+
+.alert-list-item .alert-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.alert-list-item .alert-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.alert-list-item .alert-msg {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.1rem;
+}
+
+.alert-list-item .alert-time {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+/* Completeness progress bar in widget */
+.completeness-widget-bar {
+    height: 10px;
+    border-radius: 5px;
+    background: var(--border-light);
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.completeness-widget-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--primary-light) 0%, var(--primary) 100%);
+    transition: width 1s ease;
+}
+
+/* Overdue tasks widget */
+.overdue-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.4em 0.8em;
+    border-radius: 20px;
+}
+
+/* ===================== Last Updated ===================== */
+
+#lastUpdated {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 0.35rem 0;
+}

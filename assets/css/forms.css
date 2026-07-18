@@ -1,0 +1,325 @@
+/* ============================================================
+   CensusPro — النماذج والمدخلات المحترفة
+   ============================================================ */
+
+/* ===================== Labels ===================== */
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.84rem;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+}
+
+.form-label .required {
+    color: var(--danger);
+    margin-right: 2px;
+}
+
+/* ===================== Inputs & Selects ===================== */
+
+.form-control,
+.form-select {
+    border-radius: var(--border-radius-sm);
+    font-size: 0.875rem;
+    font-family: var(--font-main);
+    border: 1.5px solid var(--border-color);
+    padding: 0.5rem 0.85rem;
+    color: var(--text-primary);
+    background-color: #fff;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.18);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+/* Custom select arrow */
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%231e3a5f' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+/* ===================== Validation States ===================== */
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: var(--success);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2316a34a' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+    background-size: 1.2em;
+}
+
+.form-control.is-valid:focus,
+.form-select.is-valid:focus {
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--danger);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc2626'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc2626' stroke='none'/%3e%3c/svg%3e");
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.valid-feedback {
+    font-size: 0.78rem;
+    color: var(--success);
+    display: none;
+}
+
+.invalid-feedback {
+    font-size: 0.78rem;
+    color: var(--danger);
+    display: none;
+}
+
+.form-control.is-valid ~ .valid-feedback,
+.form-select.is-valid ~ .valid-feedback,
+.form-control.is-invalid ~ .invalid-feedback,
+.form-select.is-invalid ~ .invalid-feedback,
+.invalid-feedback.dynamic {
+    display: block !important;
+}
+
+/* ===================== Input Group ===================== */
+
+.input-group-text {
+    background: var(--bg-light);
+    border: 1.5px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-radius: var(--border-radius-sm);
+}
+
+.input-group .form-control:not(:first-child),
+.input-group .form-select:not(:first-child) {
+    border-right: 0;
+}
+
+.input-group .form-control:not(:last-child),
+.input-group .form-select:not(:last-child) {
+    border-left: 0;
+}
+
+/* ===================== Toggle Switch (checkbox) ===================== */
+
+.form-check-input {
+    border-radius: 4px;
+    border: 1.5px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.form-check-input:checked {
+    background-color: var(--navy);
+    border-color: var(--navy);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.15);
+    border-color: var(--navy);
+}
+
+/* Toggle switch */
+.form-switch .form-check-input {
+    width: 2.4em;
+    height: 1.2em;
+    border-radius: 1em;
+}
+
+.form-switch .form-check-input:checked {
+    background-color: var(--navy);
+    border-color: var(--navy);
+}
+
+/* ===================== Form Section Title ===================== */
+
+.form-section-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 2px solid var(--navy-tint);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-section-title i {
+    color: var(--accent);
+    font-size: 1rem;
+}
+
+/* ===================== File Input ===================== */
+
+.form-control[type="file"] {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.83rem;
+    cursor: pointer;
+}
+
+.form-control[type="file"]::-webkit-file-upload-button {
+    background: var(--navy-tint);
+    border: none;
+    border-radius: 6px;
+    color: var(--navy);
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.75rem;
+    cursor: pointer;
+    margin-left: 0.75rem;
+    transition: background 0.15s;
+}
+
+.form-control[type="file"]::-webkit-file-upload-button:hover {
+    background: var(--navy);
+    color: #fff;
+}
+
+/* ===================== Avatar Preview ===================== */
+
+.avatar-preview {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--border-color);
+    background: var(--bg-light);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ===================== Modal ===================== */
+
+.modal-content {
+    border: none;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    border-bottom: none;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    padding: 1rem 1.25rem;
+}
+
+.modal-header .modal-title {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.modal-header .btn-close {
+    filter: invert(1) brightness(2);
+    opacity: 0.85;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+}
+
+.modal-body {
+    padding: 1.5rem 1.25rem;
+}
+
+.modal-footer {
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--border-light);
+    background: var(--bg-hover);
+    border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+    gap: 0.5rem;
+}
+
+/* ===================== Range Input ===================== */
+
+.form-range::-webkit-slider-thumb {
+    background: var(--navy);
+}
+
+.form-range::-moz-range-thumb {
+    background: var(--navy);
+    border: none;
+}
+
+/* ===================== Floating label (Bootstrap native) ===================== */
+
+.form-floating > label {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: var(--accent);
+    font-size: 0.75rem;
+}
+
+/* ===================== Textarea ===================== */
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* ===================== Form text helper ===================== */
+
+.form-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ===================== Searchable select ===================== */
+
+.searchable-select {
+    position: relative;
+}
+
+.searchable-select-menu {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 4px);
+    z-index: 1065;
+    max-height: 220px;
+    overflow-y: auto;
+    background: var(--bg-card, #fff);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.12));
+}
+
+.searchable-select-item {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.searchable-select-item:hover,
+.searchable-select-item.active {
+    background: var(--bg-hover, rgba(13, 122, 78, 0.08));
+}
+
+.searchable-select-empty {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <script src="../assets/js/preferences.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CensusPro - Government Census System">
+    <meta name="theme-color" content="#0d7a4e">
+    <link rel="icon" href="../images/favicon.ico">
+    <title>CensusPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link id="bootstrap-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/tokens.css" rel="stylesheet">
+    <link href="../assets/css/theme.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+    <link href="../assets/css/animations.css" rel="stylesheet">
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+</head>
+<body class="app-body" data-page="regions" data-page-title-key="pages.regions">
+    <div id="sidebar-container"></div>
+    <script src="../assets/js/layout-cache.js"></script>
+    <div class="main-wrapper">
+        <div id="navbar-container"></div>
+        <main class="content" id="pageContent">
+            <div class="page-header">
+                <div class="page-header-info">
+                    <div class="page-header-icon"><i class="bi bi-geo-alt"></i></div>
+                    <div>
+                        <h2 data-i18n="regions.title"></h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="dashboard.html" data-i18n="common.home"></a></li>
+                                <li class="breadcrumb-item active" data-i18n="regions.breadcrumb"></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+                <div class="page-actions d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm" id="refreshTreeBtn">
+                        <i class="bi bi-arrow-clockwise"></i> <span data-i18n="regions.refresh"></span>
+                    </button>
+                    <button class="btn btn-navy btn-sm" id="addGeoBtn" data-permission="geo.create">
+                        <i class="bi bi-plus-lg"></i> <span data-i18n="regions.addBtn"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <div class="card">
+                        <div class="card-header" data-i18n="regions.treeTitle"></div>
+                        <div class="card-body geo-tree" id="geoTree"></div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card geo-map-card mb-3">
+                        <div class="card-header d-flex align-items-center gap-2">
+                            <i class="bi bi-map"></i>
+                            <span data-i18n="regions.mapTitle"></span>
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="geoMap" aria-label="Geographic map"></div>
+                        </div>
+                    </div>
+                    <div class="geo-stats-panel" id="geoStatsPanel">
+                        <p class="mb-0 small opacity-75" data-i18n="regions.statsHint"></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="modal fade" id="geoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="geoForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title" data-i18n="regions.addModal"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n="common.close" data-i18n-attr="aria-label"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label" data-i18n="form.level"></label>
+                                <select class="form-select" name="level" required>
+                                    <option value="province" data-i18n="regions.levelProvince"></option>
+                                    <option value="region" data-i18n="regions.levelRegion"></option>
+                                    <option value="district" data-i18n="regions.levelDistrict"></option>
+                                    <option value="neighborhood" data-i18n="regions.levelNeighborhood"></option>
+                                    <option value="street" data-i18n="regions.levelStreet"></option>
+                                </select>
+                            </div>
+                            <input type="hidden" name="parent_id">
+                            <div class="col-12">
+                                <label class="form-label" data-i18n="form.nameAr"></label>
+                                <input class="form-control" name="name_ar" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" data-i18n="form.nameEn"></label>
+                                <input class="form-control" name="name_en">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" data-i18n="form.code"></label>
+                                <input class="form-control" name="code">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" data-i18n="form.areaKm2"></label>
+                                <input class="form-control" name="area_km2" type="number" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="common.cancel"></button>
+                        <button class="btn btn-navy" data-i18n="common.save"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/module-common.js"></script>
+    <script src="../assets/js/global-search.js"></script>
+    <script src="../assets/js/regions.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+/* ============================================================
+   CensusPro — الاستجابة لمختلف الشاشات
+   ============================================================ */
+
+/* ===================== Sidebar Collapsed Mode ===================== */
+
+body.sidebar-collapsed .sidebar {
+    width: var(--sidebar-collapsed, 64px);
+}
+
+body.sidebar-collapsed .sidebar .sidebar-brand .brand-text-wrap,
+body.sidebar-collapsed .sidebar .menu-label,
+body.sidebar-collapsed .sidebar .menu-text,
+body.sidebar-collapsed .sidebar .sidebar-footer-text {
+    display: none;
+}
+
+body.sidebar-collapsed .sidebar-brand {
+    justify-content: center;
+    padding: 0.85rem 0.5rem;
+}
+
+body.sidebar-collapsed .sidebar-brand .brand-logo-circle {
+    margin: 0;
+}
+
+body.sidebar-collapsed .sidebar-menu li > a {
+    justify-content: center;
+    padding: 0.65rem 0.5rem;
+    gap: 0;
+}
+
+body.sidebar-collapsed .sidebar-menu li > a::before {
+    margin: 0;
+}
+
+body.sidebar-collapsed .sidebar-footer {
+    display: none;
+}
+
+body.sidebar-collapsed .main-wrapper {
+    margin-right: var(--sidebar-collapsed, 64px);
+}
+
+/* ===================== Tablet / Large Mobile: Hidden Sidebar ===================== */
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        transform: translateX(100%);
+        width: var(--sidebar-width) !important;
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+        box-shadow: -8px 0 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .main-wrapper {
+        margin-right: 0 !important;
+    }
+
+    .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 20, 40, 0.5);
+        backdrop-filter: blur(2px);
+        z-index: 1035;
+        transition: opacity 0.25s;
+    }
+
+    body.sidebar-open .sidebar-backdrop {
+        display: block;
+    }
+
+    /* Show hamburger in topbar on mobile */
+    .topbar .sidebar-mobile-toggle {
+        display: flex !important;
+    }
+
+    /* Page header stacking */
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-header .page-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+/* ===================== Small Mobile ===================== */
+
+@media (max-width: 575.98px) {
+    .content {
+        padding: 1rem 0.85rem;
+    }
+
+    .page-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .topbar .user-name,
+    .topbar .user-role {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 0.9rem;
+    }
+
+    .kpi-value {
+        font-size: 1.3rem;
+    }
+
+    /* Stack KPI cards 2-per-row on phone */
+    .kpi-card {
+        padding: 0.85rem 1rem;
+    }
+
+    .kpi-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+
+    /* Cards compact */
+    .card-body {
+        padding: 1rem 0.9rem;
+    }
+
+    .card-header {
+        padding: 0.75rem 0.9rem;
+    }
+
+    /* Modal full-screen on phone */
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+
+    /* Table responsive tweaks */
+    .table-responsive {
+        border-radius: 0;
+    }
+
+    /* Dashboard greeting compact */
+    .dashboard-greeting {
+        padding: 1rem 1.1rem;
+    }
+
+    .dashboard-greeting .greeting-title {
+        font-size: 1.05rem;
+    }
+
+    .dashboard-greeting .greeting-datetime {
+        display: none;
+    }
+}
+
+/* ===================== Medium screens ===================== */
+
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .content {
+        padding: 1.1rem 1rem;
+    }
+}
+
+/* ===================== Print ===================== */
+
+@media print {
+    .sidebar,
+    .topbar,
+    .page-actions,
+    .btn:not(.btn-print),
+    .no-print,
+    .modal {
+        display: none !important;
+    }
+
+    .main-wrapper {
+        margin-right: 0 !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+}

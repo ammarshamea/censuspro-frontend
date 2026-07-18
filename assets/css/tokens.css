@@ -1,0 +1,39 @@
+:root {
+    --primary: #0d7a4e;
+    --primary-light: #14a96a;
+    --primary-dark: #065a38;
+    --primary-deeper: #034428;
+    --primary-50: #e8f7f0;
+    --surface: #f6faf8;
+
+    /* Sidebar — slate base so logo reads clearly on light brand strip */
+    --sidebar-bg: #1e293b;
+    --sidebar-bg-end: #0f172a;
+    --sidebar-brand-bg: #ffffff;
+    --sidebar-brand-text: #1e293b;
+    --sidebar-brand-muted: #64748b;
+    --sidebar-brand-border: rgba(255, 255, 255, 0.06);
+    --sidebar-brand-logo-bg: #ffffff;
+    --sidebar-brand-logo-border: #e2e8f0;
+    --sidebar-accent: var(--primary-light);
+    --table-head-end: #edf0f7;
+    --table-head-text: var(--navy);
+
+    /* Backward compatibility aliases */
+    --navy: var(--primary);
+    --navy-light: var(--primary-light);
+    --navy-dark: var(--primary-dark);
+    --navy-deeper: var(--primary-deeper);
+    --navy-mid: var(--primary-dark);
+    --navy-tint: var(--primary-50);
+    --navy-tint2: var(--surface);
+
+    --heatmap-low: #e8f7f0;
+    --heatmap-high: #0d7a4e;
+    --heatmap-text-low: #0d7a4e;
+    --heatmap-text-high: #ffffff;
+
+    --accent: var(--primary-light);
+    --accent-light: var(--primary-light);
+    --accent-glow: rgba(20, 169, 106, 0.35);
+}

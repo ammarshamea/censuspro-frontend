@@ -1,0 +1,36 @@
+/* ============================================================
+   CensusPro — تنسيق الطباعة
+   ============================================================ */
+
+@media print {
+    .sidebar,
+    .topbar,
+    .sidebar-backdrop,
+    .page-actions,
+    .actions-cell,
+    .dataTables_filter,
+    .dataTables_length,
+    .dataTables_paginate,
+    .btn,
+    .impersonation-bar {
+        display: none !important;
+    }
+
+    .main-wrapper {
+        margin: 0 !important;
+    }
+
+    .content {
+        padding: 0 !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+
+    body {
+        background: #fff !important;
+        font-size: 11pt;
+    }
+}

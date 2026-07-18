@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <script src="../assets/js/preferences.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CensusPro - Government Census System">
+    <meta name="theme-color" content="#0d7a4e">
+    <link rel="icon" href="../images/favicon.ico">
+    <title>CensusPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link id="bootstrap-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/tokens.css" rel="stylesheet">
+    <link href="../assets/css/theme.css" rel="stylesheet">
+    <link href="../assets/css/tables.css" rel="stylesheet">
+    <link href="../assets/css/forms.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+    <link href="../assets/css/animations.css" rel="stylesheet">
+</head>
+<body class="app-body" data-page="search" data-page-title-key="pages.search">
+    <div id="sidebar-container"></div>
+    <script src="../assets/js/layout-cache.js"></script>
+    <div class="main-wrapper">
+        <div id="navbar-container"></div>
+        <main class="content" id="pageContent">
+            <div class="page-header">
+                <div class="page-header-info">
+                    <div class="page-header-icon"><i class="bi bi-search"></i></div>
+                    <div>
+                        <h2 data-i18n="searchPage.title"></h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="dashboard.html" data-i18n="common.home"></a></li>
+                                <li class="breadcrumb-item active" data-i18n="searchPage.breadcrumb"></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <div class="card filters-card mb-3">
+                <div class="card-header" data-i18n="searchPage.filtersTitle"></div>
+                <div class="card-body">
+                    <form id="searchForm" class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label" data-i18n="form.nationalId"></label>
+                            <input class="form-control" name="national_id" placeholder="" data-i18n="searchPage.nationalIdPh">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" data-i18n="form.fullName"></label>
+                            <input class="form-control" name="name" placeholder="" data-i18n="searchPage.namePh">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" data-i18n="form.province"></label>
+                            <select class="form-select" name="province_id" id="province_id"></select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" data-i18n="form.region"></label>
+                            <select class="form-select" name="region_id" id="region_id"></select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" data-i18n="form.district"></label>
+                            <select class="form-select" name="district_id" id="district_id"></select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label" data-i18n="form.gender"></label>
+                            <select class="form-select" name="gender">
+                                <option value="" data-i18n="form.any"></option>
+                                <option value="male" data-i18n="opt.gender.male"></option>
+                                <option value="female" data-i18n="opt.gender.female"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label" data-i18n="form.ageMin"></label>
+                            <input class="form-control" name="age_min" type="number" min="1" max="120">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label" data-i18n="form.ageMax"></label>
+                            <input class="form-control" name="age_max" type="number" min="1" max="120">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" data-i18n="form.education"></label>
+                            <select class="form-select" name="education">
+                                <option value="" data-i18n="form.any"></option>
+                                <option value="none" data-i18n="opt.education.none"></option>
+                                <option value="primary" data-i18n="opt.education.primary"></option>
+                                <option value="secondary" data-i18n="opt.education.secondary"></option>
+                                <option value="university" data-i18n="opt.education.university"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" data-i18n="form.status"></label>
+                            <select class="form-select" name="status">
+                                <option value="" data-i18n="form.any"></option>
+                                <option value="active" data-i18n="opt.status.active"></option>
+                                <option value="deceased" data-i18n="opt.status.deceased"></option>
+                            </select>
+                        </div>
+                        <div class="col-12 d-flex gap-2 flex-wrap">
+                            <button class="btn btn-navy" type="submit"><i class="bi bi-search"></i> <span data-i18n="common.search"></span></button>
+                            <button class="btn btn-outline-secondary" type="button" id="resetSearchBtn" data-i18n="common.reset"></button>
+                            <button class="btn btn-outline-primary" type="button" id="saveSearchBtn"><i class="bi bi-bookmark"></i> <span data-i18n="searchPage.saveSearch"></span></button>
+                            <button class="btn btn-outline-success" type="button" id="exportSearchBtn" data-permission="citizens.export">
+                                <i class="bi bi-download"></i> <span data-i18n="searchPage.exportResults"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header" data-i18n="searchPage.savedSearches"></div>
+                        <div class="card-body" id="savedSearchesList"></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between">
+                            <span data-i18n="searchPage.history"></span>
+                            <button class="btn btn-sm btn-link" id="clearHistoryBtn" data-i18n="common.clear"></button>
+                        </div>
+                        <div class="card-body" id="searchHistoryList"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card table-card">
+                <div class="table-toolbar" data-table-toolbar="searchResultsTable">
+                    <div class="table-toolbar-title">
+                        <i class="bi bi-table"></i>
+                        <span data-i18n="searchPage.results"></span>
+                    </div>
+                </div>
+                <div class="card-body table-card-body">
+                    <table class="table text-center" id="searchResultsTable" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th class="text-center" data-i18n="form.nationalId"></th>
+                                <th class="text-right-col" data-i18n="form.fullName"></th>
+                                <th class="text-center" data-i18n="form.gender"></th>
+                                <th class="text-center" data-i18n="form.age"></th>
+                                <th class="text-center" data-i18n="form.province"></th>
+                                <th class="text-center" data-i18n="form.status"></th>
+                                <th class="text-center" data-i18n="table.actions"></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/module-common.js"></script>
+    <script src="../assets/js/global-search.js"></script>
+    <script src="../assets/js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <script src="../assets/js/preferences.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CensusPro - Government Census System">
+    <meta name="theme-color" content="#0d7a4e">
+    <link rel="icon" href="../images/favicon.ico">
+    <title>CensusPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link id="bootstrap-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="../assets/css/tokens.css" rel="stylesheet">
+    <link href="../assets/css/theme.css" rel="stylesheet">
+    <link href="../assets/css/tables.css" rel="stylesheet">
+    <link href="../assets/css/forms.css" rel="stylesheet">
+    <link href="../assets/css/responsive.css" rel="stylesheet">
+    <link href="../assets/css/animations.css" rel="stylesheet">
+</head>
+<body class="app-body" data-page="families" data-page-title-key="pages.families">
+    <div id="sidebar-container"></div>
+    <script src="../assets/js/layout-cache.js"></script>
+    <div class="main-wrapper">
+        <div id="navbar-container"></div>
+        <main class="content" id="pageContent">
+            <div class="page-header">
+                <div class="page-header-info">
+                    <div class="page-header-icon"><i class="bi bi-house-heart"></i></div>
+                    <div>
+                        <h2 data-i18n="families.title"></h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="dashboard.html" data-i18n="common.home"></a></li>
+                                <li class="breadcrumb-item active" data-i18n="families.breadcrumb"></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+                <button class="btn btn-navy" id="addFamilyBtn" data-permission="families.create">
+                    <i class="bi bi-house-add"></i> <span data-i18n="families.addBtn"></span>
+                </button>
+            </div>
+            <div class="card table-card">
+                <div class="table-toolbar" data-table-toolbar="familiesTable">
+                    <div class="table-toolbar-filters">
+                        <select class="filter-control" id="filterProvince"></select>
+                        <select class="filter-control" id="filterFamilyType">
+                            <option value="" data-i18n="form.allFamilyTypes"></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body table-card-body">
+                    <table class="table text-center" id="familiesTable" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th class="text-center" data-i18n="form.familyNumber"></th>
+                                <th class="text-center" data-i18n="form.headOfFamily"></th>
+                                <th class="text-center" data-i18n="form.housingUnit"></th>
+                                <th class="text-center" data-i18n="form.membersCount"></th>
+                                <th class="text-center" data-i18n="form.province"></th>
+                                <th class="text-center" data-i18n="form.familyType"></th>
+                                <th class="text-center" data-i18n="table.createdAt"></th>
+                                <th class="text-center" data-i18n="table.actions"></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="modal fade" id="familyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form id="familyForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="familyModalTitle" data-i18n="families.addModal"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n="common.close" data-i18n-attr="aria-label"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="familyId">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" data-i18n="form.familyNumber"></label>
+                                <input class="form-control" id="householdNumberDisplay" readonly disabled data-i18n="families.autoGenerated" data-i18n-attr="placeholder">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" data-i18n="form.membersCount"></label>
+                                <input class="form-control" id="membersCountDisplay" readonly disabled>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><span data-i18n="form.headOfFamily"></span> <span class="required">*</span></label>
+                                <div class="searchable-select" id="headSearchSelect" data-field="head_citizen_id"></div>
+                            </div>
+                            <div class="col-12">
+                                <hr class="my-1">
+                                <p class="text-muted small mb-2" data-i18n="families.censusRecordSection"></p>
+                                <div class="alert alert-light py-2 mb-0 small" id="activeCensusCycleInfo"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><span data-i18n="form.housingUnit"></span> <span class="required">*</span></label>
+                                <div class="searchable-select" id="housingSearchSelect" data-field="housing_unit_id"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><span data-i18n="form.familyType"></span> <span class="required">*</span></label>
+                                <select class="form-select" name="family_type" id="family_type" required></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" data-i18n="form.monthlyIncomeRange"></label>
+                                <select class="form-select" name="income_range" id="income_range"></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" data-i18n="form.tenureType"></label>
+                                <select class="form-select" name="tenure_type" id="family_tenure_type"></select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" data-i18n="form.notes"></label>
+                                <textarea class="form-control" name="notes" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="common.cancel"></button>
+                        <button class="btn btn-navy" data-i18n="common.save"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="familyMembersModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-i18n="families.membersSectionTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted small" id="familyMembersSubtitle"></span>
+                        <button type="button" class="btn btn-sm btn-navy" id="addFamilyMemberBtn">
+                            <i class="bi bi-person-plus"></i> <span data-i18n="families.addMemberBtn"></span>
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead><tr>
+                                <th data-i18n="families.memberName"></th>
+                                <th data-i18n="families.memberRelationship"></th>
+                                <th data-i18n="table.actions"></th>
+                            </tr></thead>
+                            <tbody id="familyMembersList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="addMemberModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="addMemberForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title" data-i18n="families.addMemberBtn"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="memberFamilyId">
+                        <div class="mb-3">
+                            <label class="form-label" data-i18n="form.citizen"></label>
+                            <div class="searchable-select" id="memberCitizenSearch" data-field="citizen_id"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" data-i18n="form.familyRelationship"></label>
+                            <select class="form-select" name="relationship" id="member_relationship" required></select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal" data-i18n="common.cancel"></button>
+                        <button class="btn btn-navy" data-i18n="common.save"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="familyDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="familyDetailTitle" data-i18n="families.detailModal"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" data-i18n="common.close" data-i18n-attr="aria-label"></button>
+                </div>
+                <div class="modal-body" id="familyDetailBody"></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/module-common.js"></script>
+    <script src="../assets/js/global-search.js"></script>
+    <script src="../assets/js/families.js"></script>
+</body>
+</html>
